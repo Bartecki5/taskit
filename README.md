@@ -22,6 +22,7 @@ java -jar target/taskit-0.1.0-SNAPSHOT.jar add "kupić mleko"
 java -jar target/taskit-0.1.0-SNAPSHOT.jar list
 java -jar target/taskit-0.1.0-SNAPSHOT.jar done 1
 java -jar target/taskit-0.1.0-SNAPSHOT.jar rm 1
+java -jar target/taskit-0.1.0-SNAPSHOT.jar clear
 ```
 
 Zadania trzymane są w pliku `~/.taskit/tasks.tsv`.

@@ -21,8 +21,9 @@ public final class Main {
             case "list" -> list(store);
             case "done" -> done(store, args);
             case "rm" -> remove(store, args);
+            case "clear" -> clear(store);
             default -> System.err.println(
-                    "nieznana komenda: " + command + " (dostępne: add | list | done | rm)");
+                    "nieznana komenda: " + command + " (dostępne: add | list | done | rm | clear)");
         }
     }
 
@@ -61,5 +62,10 @@ public final class Main {
             throw new IllegalArgumentException("podaj id zadania");
         }
         return Integer.parseInt(args[1]);
+    }
+
+    private static void clear(TaskStore store) throws IOException {
+        int removed = store.clearCompleted();
+        System.out.printf("usunięto zakończonych zadań: %d%n", removed);
     }
 }

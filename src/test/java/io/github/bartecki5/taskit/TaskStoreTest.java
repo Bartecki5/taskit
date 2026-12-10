@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -61,5 +62,28 @@ class TaskStoreTest {
     @Test
     void pustyTytulJestOdrzucany() {
         assertThrows(IllegalArgumentException.class, () -> store().add("   "));
+    }
+
+    @Test
+    void clearUsuwaTylkoZadaniaZrobione() throws IOException {
+        TaskStore store = store();
+        int zrobione = store.add("zadanie zrobione").id();
+        store.add("zadanie otwarte");
+        store.complete(zrobione);
+
+        assertEquals(1, store.clearCompleted());
+
+        List<Task> pozostale = store.all();
+        assertEquals(1, pozostale.size());
+        assertEquals("zadanie otwarte", pozostale.getFirst().title());
+    }
+
+    @Test
+    void clearNaLiscieBezZrobionychNicNieUsuwa() throws IOException {
+        TaskStore store = store();
+        store.add("zadanie otwarte");
+
+        assertEquals(0, store.clearCompleted());
+        assertEquals(1, store.all().size());
     }
 }

@@ -81,4 +81,20 @@ public final class TaskStore {
         }
         Files.write(file, lines, StandardCharsets.UTF_8);
     }
+
+    /**
+     * Usuwa wszystkie zadania oznaczone jako zrobione.
+     *
+     * @return liczba usuniętych zadań
+     */
+    public int clearCompleted() throws IOException {
+        List<Task> tasks = new ArrayList<>(all());
+        int before = tasks.size();
+        tasks.removeIf(Task::done);
+        int removed = before - tasks.size();
+        if (removed > 0) {
+            save(tasks);
+        }
+        return removed;
+    }
 }
