@@ -1,0 +1,13 @@
+# --- Maven ---
+target/
+*.class
+
+# --- IntelliJ IDEA ---
+.idea/
+*.iml
+*.iws
+
+# --- logi i śmieci systemowe ---
+*.log
+Thumbs.db
+.DS_Store

@@ -1,0 +1,9 @@
+# Normalizuj końce linii: w repo zawsze LF, u Ciebie na dysku jak chce system.
+# Dzięki temu Windows + Linux w jednym zespole nie generują fałszywych zmian.
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+*.jar binary
+*.png binary
